@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chaz Travers — Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --border: #222;
+      --accent: #00e5ff;
+      --accent2: #7c3aed;
+      --text: #e8e8e8;
+      --muted: #666;
+      --tag-bg: #1a1a2e;
+      --tag-color: #a78bfa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+    nav .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 6rem 2rem 4rem;
+    }
+    .hero .label {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 1.1rem;
+      color: #aaa;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+    .hero-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.4rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* SECTION */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .project-card:hover {
+      border-color: #333;
+      transform: translateY(-2px);
+    }
+    .project-card:hover::before { opacity: 1; }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+      gap: 1rem;
+    }
+    .project-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .project-status {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 20px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    .status-active {
+      background: rgba(0,229,255,0.1);
+      color: var(--accent);
+      border: 1px solid rgba(0,229,255,0.2);
+    }
+    .status-wip {
+      background: rgba(251,191,36,0.1);
+      color: #fbbf24;
+      border: 1px solid rgba(251,191,36,0.2);
+    }
+
+    .project-desc {
+      color: #aaa;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+    }
+
+    .project-bullets {
+      list-style: none;
+      margin-bottom: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .project-bullets li {
+      font-size: 0.88rem;
+      color: #bbb;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .project-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-color);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .skill-card .icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .skill-card .skill-name { font-size: 0.9rem; font-weight: 600; }
+    .skill-card .skill-sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 600px) {
+      .about-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+    .about-text { color: #aaa; line-height: 1.8; }
+    .about-text p + p { margin-top: 1rem; }
+    .about-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+    .stats-grid { display: grid; gap: 1rem; }
+
+    /* CONTACT */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      text-align: center;
+    }
+    .contact-box h3 { font-size: 1.4rem; margin-bottom: 0.75rem; }
+    .contact-box p { color: #aaa; margin-bottom: 1.5rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">CT</div>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="label">Available for Remote Work</div>
+    <h1>Hi, I'm <span>Chaz Travers</span>.<br>I build tools that think.</h1>
+    <p>Self-taught developer focused on Python, AI integrations, and automation. I build real things — market systems, AI pipelines, and desktop apps — from scratch.</p>
+    <div class="hero-links">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">Work</div>
+    <div class="section-title">Projects</div>
+
+    <div class="projects-grid">
+
+      <!-- Market System -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">📈 Market Scanner & Trade System</div>
+          <span class="project-status status-active">Active</span>
+        </div>
+        <div class="project-desc">
+          A fully automated algorithmic trading system for prediction markets. Scans live markets, identifies opportunities using custom scoring logic, places trades, tracks open positions, and resolves them at close — all autonomously.
+        </div>
+        <ul class="project-bullets">
+          <li>Real-time market scanning with configurable filters and scoring</li>
+          <li>Automated trade placement, position management, and P&L tracking</li>
+          <li>Resolver engine that settles trades and logs win/loss records</li>
+          <li>Scheduled via cron for fully hands-off overnight operation</li>
+          <li>JSON-based persistent state with trade history</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">Automation</span>
+          <span class="tag">Algorithmic Trading</span>
+          <span class="tag">Cron Scheduling</span>
+          <span class="tag">JSON</span>
+        </div>
+      </div>
+
+      <!-- Podcast Assistant -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">🎙️ AI Podcast Research Assistant</div>
+          <span class="project-status status-wip">In Progress</span>
+        </div>
+        <div class="project-desc">
+          Inspired by Jamie from The Joe Rogan Experience — a real-time AI assistant that listens to live conversations, transcribes speech, extracts topics, and surfaces relevant information instantly. Built for podcasters, interviewers, and researchers.
+        </div>
+        <ul class="project-bullets">
+          <li>Live microphone transcription via Deepgram streaming API</li>
+          <li>Real-time topic extraction powered by GPT-4o-mini</li>
+          <li>Automated web research via Brave Search API</li>
+          <li>Terminal display with continuous updates as conversation flows</li>
+          <li>Modular pipeline: transcriber → extractor → researcher → display</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Deepgram</span>
+          <span class="tag">OpenAI GPT-4o</span>
+          <span class="tag">Brave Search API</span>
+          <span class="tag">Real-Time Audio</span>
+          <span class="tag">NLP</span>
+        </div>
+      </div>
+
+      <!-- Desktop Chat -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">🖥️ Temujin Desktop</div>
+          <span class="project-status status-active">Active</span>
+        </div>
+        <div class="project-desc">
+          A native desktop AI chat application built without a browser. Features multiple modes including a general assistant and a specialized trading analysis mode. Connects directly to the Claude API for fast, private, local AI conversations.
+        </div>
+        <ul class="project-bullets">
+          <li>Native desktop GUI — no browser or terminal required after setup</li>
+          <li>Multi-mode interface: General assistant and Trading analysis modes</li>
+          <li>Direct Claude API integration for low-latency responses</li>
+          <li>Custom system prompts per mode for specialized reasoning</li>
+          <li>Clean, minimal UI with dark theme</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Claude API</span>
+          <span class="tag">Desktop GUI</span>
+          <span class="tag">Anthropic</span>
+          <span class="tag">AI Integration</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label">Tech</div>
+    <div class="section-title">Skills & Tools</div>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="icon">🐍</div><div class="skill-name">Python</div><div class="skill-sub">Primary language</div></div>
+      <div class="skill-card"><div class="icon">🤖</div><div class="skill-name">AI / LLM APIs</div><div class="skill-sub">OpenAI, Claude, Deepgram</div></div>
+      <div class="skill-card"><div class="icon">🔗</div><div class="skill-name">REST APIs</div><div class="skill-sub">Integration & consumption</div></div>
+      <div class="skill-card"><div class="icon">⚙️</div><div class="skill-name">Automation</div><div class="skill-sub">Cron, scheduling, pipelines</div></div>
+      <div class="skill-card"><div class="icon">📊</div><div class="skill-name">Data & JSON</div><div class="skill-sub">State management, logging</div></div>
+      <div class="skill-card"><div class="icon">🖥️</div><div class="skill-name">Desktop Apps</div><div class="skill-sub">Native GUI development</div></div>
+      <div class="skill-card"><div class="icon">🔍</div><div class="skill-name">Web Research</div><div class="skill-sub">Search APIs, scraping</div></div>
+      <div class="skill-card"><div class="icon">💻</div><div class="skill-name">Windows & CLI</div><div class="skill-sub">PowerShell, environment setup</div></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">Background</div>
+    <div class="section-title">About Me</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a self-taught developer based in the Eastern US. I didn't come up through a CS degree or bootcamp — I just started building things and figured it out as I went.</p>
+        <p>My focus is on practical tools: things that actually run, do something real, and solve a real problem. I'm drawn to AI integrations, financial automation, and anything that involves making a system think on its own.</p>
+        <p>I'm looking for remote opportunities where I can keep building, keep learning, and actually contribute — not just maintain someone else's JIRA tickets.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="about-stat"><div class="stat-number">3</div><div class="stat-label">Projects Built</div></div>
+        <div class="about-stat"><div class="stat-number">5+</div><div class="stat-label">APIs Integrated</div></div>
+        <div class="about-stat"><div class="stat-number">100%</div><div class="stat-label">Self-Taught</div></div>
+        <div class="about-stat"><div class="stat-number">Remote</div><div class="stat-label">Preferred Work Style</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">Let's Talk</div>
+    <div class="section-title">Contact</div>
+    <div class="contact-box">
+      <h3>Open to remote opportunities</h3>
+      <p>Junior dev roles, automation, AI tooling, Python — I'm interested. Reach out and let's see if there's a fit.</p>
+      <div class="contact-links">
+        <a href="mailto:your@email.com" class="btn btn-primary">📧 Email Me</a>
+        <a href="https://github.com/yourusername" class="btn btn-outline">GitHub</a>
+        <a href="https://linkedin.com/in/yourprofile" class="btn btn-outline">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built by Chaz Travers · 2026</p>
+  </footer>
+
+</body>
+</html>
