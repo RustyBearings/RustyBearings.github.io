@@ -40,4 +40,4 @@ Push to `master` branch — GitHub Pages serves it automatically from the repo r
 
 ## Content To Update
 
-The contact section still has placeholder URLs (`mailto:your@email.com`, `github.com/yourusername`, `linkedin.com/in/yourprofile`) that need real values.
+The contact section GitHub and LinkedIn links (`github.com/yourusername`, `linkedin.com/in/yourprofile`) still have placeholder URLs that need real values. Email is set to `chaztravers@gmail.com`.
